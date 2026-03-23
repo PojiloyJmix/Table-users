@@ -1,32 +1,34 @@
-import { useState } from 'react';
-
+import { useState, useEffect } from 'react';
 import TableCreatForm from './components/TablePopupForm';
 import TableBtn from './components/tableBtn';
 import DataTable from './components/Table';
-
 import "antd/dist/antd.css";
 import { Modal } from 'antd';
 
 const App: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // Здесь храним строки таблицы
-  const [tableData, setTableData] = useState([]);
+  const [tableData, setTableData] = useState(() => {
+    const savedData = localStorage.getItem('tableData');
+    return savedData ? JSON.parse(savedData) : [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem('tableData', JSON.stringify(tableData));
+  }, [tableData]);
 
   const showModal = () => setIsModalOpen(true);
-  const handleOk = () => setIsModalOpen(false);
   const handleCancel = () => setIsModalOpen(false);
 
-  // функция для добавления записи из формы
   const handleAddRecord = (record) => {
     const newRecord = {
-      key: Date.now(), // уникальный ключ
+      key: Date.now(),
       name: record.username,
       date: record.date.format ? record.date.format('YYYY-MM-DD') : record.date,
       number: record.number,
     };
     setTableData(prev => [...prev, newRecord]);
-    setIsModalOpen(false); // закрываем модал после добавления
+    setIsModalOpen(false);
   };
 
   return (
@@ -40,17 +42,15 @@ const App: React.FC = () => {
           onCancel={handleCancel}
           footer={null}
         >
-          {/* передаем функцию добавления */}
           <TableCreatForm onAdd={handleAddRecord} />
         </Modal>
       </header>
 
       <section className="section__main" style={{ maxWidth: 1200, margin: '0 auto', padding: '0 16px' }}>
-        {/* передаем данные в таблицу */}
         <DataTable data={tableData} setData={setTableData} />
       </section>
     </div>
-  )
+  );
 };
 
 export default App;

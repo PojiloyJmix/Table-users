@@ -8,7 +8,7 @@ const TableCreatForm = ({ onAdd }) => {
   const [form] = Form.useForm();
 
   const onFinish = (values) => {
-    onAdd(values); // отправляем данные в App
+    onAdd(values);
     form.resetFields();
   };
 
