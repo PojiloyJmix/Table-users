@@ -1,99 +1,55 @@
-import { useState } from 'react'
+import { useState } from 'react';
 
 import TableCreatForm from './components/TablePopupForm';
 import TableBtn from './components/tableBtn';
 import DataTable from './components/Table';
 
 import "antd/dist/antd.css";
+import { Modal } from 'antd';
 
-// import type { DatePickerProps } from 'antd';
-import { 
-      // Table, 
-      Modal,
-      // Button, 
-      // 
-      // Col 
-    } from 'antd';
-
-
-
-  const App: React.FC = () => {
-    
-  // btn
+const App: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  
-  const showModal = () => {
-    setIsModalOpen(true);
+
+  // Здесь храним строки таблицы
+  const [tableData, setTableData] = useState([]);
+
+  const showModal = () => setIsModalOpen(true);
+  const handleOk = () => setIsModalOpen(false);
+  const handleCancel = () => setIsModalOpen(false);
+
+  // функция для добавления записи из формы
+  const handleAddRecord = (record) => {
+    const newRecord = {
+      key: Date.now(), // уникальный ключ
+      name: record.username,
+      date: record.date.format ? record.date.format('YYYY-MM-DD') : record.date,
+      number: record.number,
+    };
+    setTableData(prev => [...prev, newRecord]);
+    setIsModalOpen(false); // закрываем модал после добавления
   };
-
-
-    const handleOk = () => {
-    setIsModalOpen(false);
-  };
-
-  const handleCancel = () => {
-    setIsModalOpen(false);
-  };
-
-
-
-  // fornm
 
   return (
     <div className="content">
-      <header 
-        className="header"
-        style={{
-          maxWidth: '1200px',   
-          margin: '0 auto',      
-          width: '100%',         
-          padding: '0 16px'  
-        }}
+      <header className="header" style={{ maxWidth: 1200, margin: '0 auto', padding: '0 16px' }}>
+        <TableBtn onClick={showModal}>Добавить запись</TableBtn>
+
+        <Modal
+          title="Ввод данных"
+          open={isModalOpen}
+          onCancel={handleCancel}
+          footer={null}
         >
-
-          <TableBtn 
-            onClick={showModal}
-            
-          >
-            Добавить запись
-          
-          </TableBtn>
-
-
-          <Modal
-            title="Ввод данных"
-            closable={{ 'aria-label': 'Custom Close Button' }}
-            open={isModalOpen}
-            onOk={handleOk}
-            onCancel={handleCancel}
-            footer={null}
-          >
-
-          <TableCreatForm />
-
-
+          {/* передаем функцию добавления */}
+          <TableCreatForm onAdd={handleAddRecord} />
         </Modal>
-    </header>
+      </header>
 
-   
-
-    <section 
-      className="section__main"
-      style={{
-        maxWidth: '1200px',   
-        margin: '0 auto',      
-        width: '100%',         
-        padding: '0 16px'  
-      }}
-    >
-
-      <DataTable></DataTable>
-     
-
-    </section>
-
+      <section className="section__main" style={{ maxWidth: 1200, margin: '0 auto', padding: '0 16px' }}>
+        {/* передаем данные в таблицу */}
+        <DataTable data={tableData} setData={setTableData} />
+      </section>
     </div>
-
   )
 };
 
