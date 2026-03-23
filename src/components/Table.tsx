@@ -3,10 +3,11 @@ import WriteIcon from "./icons/write";
 import Delete from "./icons/delete";
 import '../styles/TableComponents.css';
 
-const DataTable = ({ data, setData }) => {
+const DataTable = ({ data, setData, onEdit }) => {
 
     const handleEdit = (key) => {
-        console.log("Edit", key);
+        const record = data.find(item => item.key === key);
+        onEdit(record);
     };
 
     const handleDelete = (key) => {

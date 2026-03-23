@@ -1,11 +1,22 @@
-import React from 'react';
-import { Form, Input, DatePicker, InputNumber, Button } from 'antd';
+import React, { useEffect } from 'react';
+import { Form, Input, DatePicker, Button } from 'antd';
 import dayjs from 'dayjs';
 import TableInput from './TableInput';
 import TableDate from './TableDate';
 
-const TableCreatForm = ({ onAdd }) => {
+const TableCreatForm = ({ onAdd, initialValues, isEdit }) => {
   const [form] = Form.useForm();
+
+
+  useEffect(() => {
+    if (initialValues) {
+      form.setFieldsValue({
+        username: initialValues.username,
+        date: initialValues.date ? dayjs(initialValues.date) : dayjs(),
+        number: initialValues.number,
+      });
+    }
+  }, [initialValues, form]);
 
   const onFinish = (values) => {
     onAdd(values);
@@ -48,7 +59,9 @@ const TableCreatForm = ({ onAdd }) => {
       />
 
       <Form.Item>
-        <Button type="primary" htmlType="submit">Сохранить</Button>
+        <Button type="primary" htmlType="submit">
+          {isEdit ? 'Обновить' : 'Сохранить'}
+        </Button>
       </Form.Item>
     </Form>
   );
