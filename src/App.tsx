@@ -1,36 +1,99 @@
-// import { useState } from 'react'
-// import reactLogo from './assets/react.svg'
-// import viteLogo from './assets/vite.svg'
-// import heroImg from './assets/hero.png'
+import { useState } from 'react'
+
+import TableCreatForm from './components/TablePopupForm';
+import TableBtn from './components/tableBtn';
+import DataTable from './components/Table';
+
 import "antd/dist/antd.css";
-import { Row, Col } from 'antd';
 
-// import { Button } from 'antd';
+// import type { DatePickerProps } from 'antd';
+import { 
+      // Table, 
+      Modal,
+      // Button, 
+      // 
+      // Col 
+    } from 'antd';
 
 
 
-const App: React.FC = () => {
+  const App: React.FC = () => {
+    
+  // btn
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  
+  const showModal = () => {
+    setIsModalOpen(true);
+  };
 
+
+    const handleOk = () => {
+    setIsModalOpen(false);
+  };
+
+  const handleCancel = () => {
+    setIsModalOpen(false);
+  };
+
+
+
+  // fornm
 
   return (
+    <div className="content">
+      <header 
+        className="header"
+        style={{
+          maxWidth: '1200px',   
+          margin: '0 auto',      
+          width: '100%',         
+          padding: '0 16px'  
+        }}
+        >
+
+          <TableBtn 
+            onClick={showModal}
+            
+          >
+            Добавить запись
+          
+          </TableBtn>
+
+
+          <Modal
+            title="Ввод данных"
+            closable={{ 'aria-label': 'Custom Close Button' }}
+            open={isModalOpen}
+            onOk={handleOk}
+            onCancel={handleCancel}
+            footer={null}
+          >
+
+          <TableCreatForm />
+
+
+        </Modal>
+    </header>
+
+   
+
     <section 
       className="section__main"
       style={{
-         maxWidth: '1200px',   
+        maxWidth: '1200px',   
         margin: '0 auto',      
         width: '100%',         
         padding: '0 16px'  
       }}
-      
-      >
+    >
 
+      <DataTable></DataTable>
+     
 
-      <Row>
-        <Col span={12}>
-            
-        </Col>
-      </Row>
     </section>
+
+    </div>
+
   )
 };
 
